@@ -85,3 +85,5 @@ It's all in `static/js/theme.js` (toolbar built on demand) and the `.tinker` blo
 3. Check the live site.
 
 There's no API for step 2 — it's a manual pull from the dashboard.
+
+The pull never overwrites micro.blog's saved `config.json`. If a change touches `config.json` (a new default font, color scheme, layout, or archive), delete `config.json` in the theme editor first, then pull. That also resets anything picked in the theme settings to the repo's values.
