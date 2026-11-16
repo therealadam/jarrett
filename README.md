@@ -28,7 +28,7 @@ Pick the `/archive/` layout with `archive_style`: `classic`, `ledger`, `rhythm` 
 
 ## Fonts
 
-Pick a font pairing with `font_style` (theme settings, or `config.json` → `params.font_style`): `instrument` (default), `charter` (system fonts), `geist`, `garamond`, `baskerville`, `mono`, `bricolage`, `paper` (self-hosted [Paper Mono](https://paper.design/mono)), or one of the newer classic (`playfair`, `merriweather`, `crimson`), trendy (`fraunces`, `dmserif`, `jakarta`), and weird (`typewriter`, `syne`, `blackletter`), and automotive (`highway`, `futura`, `dashboard`, `chrome`) pairings. The pairings live in `layouts/partials/fonts.html` (Google Fonts stylesheets) and the `[data-font]` blocks at the top of `static/css/main.css`.
+Pick a font pairing with `font_style` (theme settings, or `config.json` → `params.font_style`): `instrument`, `charter` (system fonts), `geist`, `garamond`, `baskerville`, `mono`, `bricolage`, `paper` (self-hosted [Paper Mono](https://paper.design/mono)), or one of the newer classic (`playfair`, `merriweather`, `crimson`), trendy (`fraunces` (default), `dmserif`, `jakarta`), and weird (`typewriter`, `syne`, `blackletter`), and automotive (`highway`, `futura`, `dashboard`, `chrome`) pairings. The pairings live in `layouts/partials/fonts.html` (Google Fonts stylesheets) and the `[data-font]` blocks at the top of `static/css/main.css`.
 
 Add `?font=<name>` to any page URL to preview a pairing; it sticks for that browser tab and `?font=` clears it.
 
@@ -50,14 +50,14 @@ Add `?layout=<name>` to any page URL to preview one; like `?font=`, it sticks fo
 
 ## Colors
 
-Pick a color scheme with `color_style` (theme settings, or `config.json` → `params.color_style`). Each has a light and a dark palette, so the Day / Night / System switcher works with all of them. Unknown values fall back to `flexoki`.
+Pick a color scheme with `color_style` (theme settings, or `config.json` → `params.color_style`). Each has a light and a dark palette, so the Day / Night / System switcher works with all of them. Unknown values fall back to `martini`.
 
-- `flexoki` (default) — warm paper and Flexoki accents; deep purple at night
+- `flexoki` — warm paper and Flexoki accents; deep purple at night
 - `solarized` — Solarized light and dark
 - `nord` — Nord's cool blues: Snow Storm by day, Polar Night after dark
 - `rosepine` — Rosé Pine Dawn by day, Rosé Pine at night
 - `newsprint` — black ink on newsprint with red links and a red top rule
-- `martini` — off-white / deep black with the Martini Racing livery's red, light blue, and navy as accents
+- `martini` (default) — off-white / deep black with the Martini Racing livery's red, light blue, and navy as accents
 - `gulf` — off-white / deep black with the Gulf livery's orange and powder blue as accents
 
 Flexoki is the `:root` palette at the top of `main.css`; the others are `[data-colors]` blocks right after it, and the list lives in `layouts/partials/colors.html`. Each scheme repeats its dark palette twice, once for the system setting and once for the Night button. Add `?colors=<name>` to any page URL to preview one; like `?font=`, it sticks for the tab and `?colors=` clears it.

@@ -88,7 +88,8 @@ disableKinds = ["RSS", "sitemap", "robotsTXT"]
 [params]
   theme_seconds = "preview"
   archive_style = "rhythm"
-  font_style = "instrument"
+  font_style = "fraunces"
+  color_style = "martini"
   layout_style = "masthead"
   itunes_description = "Preview of the Jarrett micro.blog theme."
 

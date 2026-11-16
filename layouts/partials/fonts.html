@@ -23,6 +23,6 @@
   "dashboard" (print $g "family=Michroma&family=Saira:ital,wght@0,400..700;1,400..700&display=swap")
   "chrome" (print $g "family=Yellowtail&family=Barlow:ital,wght@0,400;0,500;0,700;1,400&display=swap")
 -}}
-{{- $current := lower (trim (string (site.Params.font_style | default "instrument")) " ") -}}
-{{- if not (isset $options $current) -}}{{- $current = "instrument" -}}{{- end -}}
+{{- $current := lower (trim (string (site.Params.font_style | default "fraunces")) " ") -}}
+{{- if not (isset $options $current) -}}{{- $current = "fraunces" -}}{{- end -}}
 {{- return (dict "options" $options "current" $current) -}}

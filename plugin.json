@@ -12,7 +12,7 @@
 		{
 			"field": "params.font_style",
 			"label": "Fonts: instrument, charter, geist, garamond, baskerville, mono, bricolage, paper, playfair, merriweather, crimson, fraunces, dmserif, jakarta, typewriter, syne, blackletter, highway, futura, dashboard, chrome (try any on any page with ?font=<name>)",
-			"placeholder": "instrument",
+			"placeholder": "fraunces",
 			"type": "string"
 		},
 		{
@@ -24,7 +24,7 @@
 		{
 			"field": "params.color_style",
 			"label": "Color scheme, each with a light and dark palette: flexoki, solarized, nord, rosepine, newsprint, martini, gulf (try any with tinker mode: ?tinker or press t)",
-			"placeholder": "flexoki",
+			"placeholder": "martini",
 			"type": "string"
 		}
 	]

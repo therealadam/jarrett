@@ -2,9 +2,9 @@
 	"paginate": 20,
 	"params": {
 		"archive_style": "rhythm",
-		"font_style": "instrument",
+		"font_style": "fraunces",
 		"layout_style": "masthead",
-		"color_style": "flexoki"
+		"color_style": "martini"
 	},
 	"outputFormats": {
 		"RSS": {

@@ -31,7 +31,7 @@
   }
 }
 
-/* Font pairings (params.font_style; see layouts/partials/fonts.html). The variables above are charter (system fonts); instrument is the default pairing. */
+/* Font pairings (params.font_style; see layouts/partials/fonts.html). The variables above are charter (system fonts); fraunces is the default pairing. */
 
 :root[data-font="instrument"] {
   --font-display: "Instrument Serif", Georgia, serif;
