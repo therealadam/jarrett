@@ -1,11 +1,12 @@
 {{/* Latest newsletter issues, fetched from Buttondown's RSS when the site builds. */}}
-{{/* Fetch errors fail the build on this Hugo version, so there is no .Err guard. */}}
+{{/* A failed fetch yields a feed with no items, so the section is skipped rather than failing the page. */}}
+{{ with resources.GetRemote "https://buttondown.com/therealadam/rss" }}
+{{ $feed := . | transform.Unmarshal }}
+{{ with $feed.channel.item }}
 <section class="newsletter-latest">
   <h3>Latest issues</h3>
-  {{ with resources.GetRemote "https://buttondown.com/therealadam/rss" }}
-  {{ $feed := . | transform.Unmarshal }}
   <ul>
-    {{ range first 3 $feed.channel.item }}
+    {{ range first 3 . }}
     <li>
       <a href="{{ .link }}">{{ .title }}</a>
       <time datetime="{{ (time .pubDate).Format "2006-01-02" }}">{{ (time .pubDate).Format "Jan 2, 2006" }}</time>
@@ -13,5 +14,6 @@
     </li>
     {{ end }}
   </ul>
-  {{ end }}
 </section>
+{{ end }}
+{{ end }}
