@@ -1,6 +1,11 @@
 {{/* Latest newsletter issues, fetched from Buttondown's RSS when the site builds. */}}
-{{/* A failed fetch yields a feed with no items, so the section is skipped rather than failing the page. */}}
+{{/* Skip the section, instead of failing the page, when the fetch fails or returns something other than XML,
+     such as a bot-check page. On Hugo 0.117 a failed fetch doesn't stop the build; it sets .Err. */}}
 {{ with resources.GetRemote "https://buttondown.com/therealadam/rss" }}
+{{ with .Err }}
+{{ warnf "Skipping latest newsletter issues: %s" . }}
+{{ else }}
+{{ if strings.Contains .MediaType.Type "xml" }}
 {{ $feed := . | transform.Unmarshal }}
 {{ with $feed.channel.item }}
 <section class="newsletter-latest">
@@ -15,5 +20,7 @@
     {{ end }}
   </ul>
 </section>
+{{ end }}
+{{ end }}
 {{ end }}
 {{ end }}
