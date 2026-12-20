@@ -1,26 +1,43 @@
-{{/* Latest newsletter issues, fetched from Buttondown's RSS when the site builds. */}}
-{{/* Skip the section, instead of failing the page, when the fetch fails or returns something other than XML,
-     such as a bot-check page. On Hugo 0.117 a failed fetch doesn't stop the build; it sets .Err. */}}
-{{ with resources.GetRemote "https://buttondown.com/therealadam/rss" }}
-{{ with .Err }}
-{{ warnf "Skipping latest newsletter issues: %s" . }}
-{{ else }}
-{{ if strings.Contains .MediaType.Type "xml" }}
-{{ $feed := . | transform.Unmarshal }}
-{{ with $feed.channel.item }}
-<section class="newsletter-latest">
+{{/* Latest newsletter issues, fetched from Buttondown's RSS in the browser. Micro.blog's build servers can't reliably
+     fetch the feed, and a failed build-time fetch dropped the list. The section stays hidden unless issues load. */}}
+<section class="newsletter-latest" hidden>
   <h3>Latest issues</h3>
-  <ul>
-    {{ range first 3 . }}
-    <li>
-      <a href="{{ .link }}">{{ .title }}</a>
-      <time datetime="{{ (time .pubDate).Format "2006-01-02" }}">{{ (time .pubDate).Format "Jan 2, 2006" }}</time>
-      <p class="excerpt">{{ .description | plainify | truncate 280 }}</p>
-    </li>
-    {{ end }}
-  </ul>
+  <ul></ul>
 </section>
-{{ end }}
-{{ end }}
-{{ end }}
-{{ end }}
+<script>
+  (async function () {
+    var section = document.currentScript.previousElementSibling;
+    var list = section.querySelector("ul");
+    try {
+      var response = await fetch("https://buttondown.com/therealadam/rss");
+      if (!response.ok) return;
+      var xml = new DOMParser().parseFromString(await response.text(), "text/xml");
+      Array.from(xml.querySelectorAll("item")).slice(0, 3).forEach(function (item) {
+        var text = function (name) {
+          var node = item.querySelector(name);
+          return node ? node.textContent : "";
+        };
+
+        var link = document.createElement("a");
+        link.href = text("link");
+        link.textContent = text("title");
+
+        var date = new Date(text("pubDate"));
+        var time = document.createElement("time");
+        time.dateTime = date.toISOString().slice(0, 10);
+        time.textContent = date.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+
+        var excerpt = document.createElement("p");
+        excerpt.className = "excerpt";
+        var plain = new DOMParser().parseFromString(text("description"), "text/html").body.textContent.replace(/\s+/g, " ").trim();
+        if (plain.length > 280) plain = plain.slice(0, plain.lastIndexOf(" ", 280)) + "…";
+        excerpt.textContent = plain;
+
+        var entry = document.createElement("li");
+        entry.append(link, " ", time, excerpt);
+        list.append(entry);
+      });
+      section.hidden = list.children.length === 0;
+    } catch (error) {}
+  })();
+</script>
