@@ -6,7 +6,8 @@ A custom [micro.blog](https://micro.blog) theme, synced via GitHub.
 
 - `layouts/_default/baseof.html` — base HTML shell (head, header, footer, main block)
 - `layouts/index.html` — home page post list
-- `layouts/_default/list.html` — category/tag/section archive pages
+- `layouts/_default/list.html` — tag pages, the `/categories/` tag tree, and section archive pages; `layouts/partials/tags/` holds the tag rules (see Tags below)
+- `layouts/index.json`, `layouts/_default/list.json.json`, `layouts/_default/rss.xml` — micro.blog's theme-blank feed templates, changed only so feeds follow the tag rules
 - `layouts/_default/single.html` — generic pages (About, etc.)
 - `layouts/post/single.html` — individual post page
 - `layouts/list.archivehtml.html` — `/archive/`, rendered with the layout named in `params.archive_style`
@@ -25,6 +26,20 @@ Pick the `/archive/` layout with `archive_style`: `classic`, `ledger`, `rhythm` 
 - **Theme settings:** `plugin.json` declares the field, so micro.blog shows it under the theme's settings.
 - **Theme config:** change the default in `config.json` → `params.archive_style`.
 - **A plug-in:** any plug-in that sets `params.archive_style` overrides the theme (micro.blog merges defaults, then theme, then plug-in params).
+
+## Tags
+
+Micro.blog categories are the theme's tags. There's one kind of tag, as in Ghost, and its name says how it shows:
+
+- `Essays` is a public tag.
+- `Recipes/Italian` nests under `Recipes`, as in Bear, to any depth. Leave out Bear's leading `#` and the spaces around `/`.
+- `#needs-photo` or `#triage/later` is internal, as in Ghost: a `#` as the first character hides the tag everywhere.
+
+Post pages show public tags as `Recipes / Italian`, linking each level that has a page. A tag's page lists its posts and the posts of every tag under it, each once, and links to the tags one level down. `/categories/` shows every public tag as a tree with post counts. A parent that no post uses on its own, such as `Recipes` when posts only use `Recipes/Italian`, has no page because Hugo builds pages only for tags that posts use, so it shows as plain text.
+
+Internal tags never show on pages, in CSS classes, or in `feed.json`'s `tags`. Hugo still builds a page and feeds for each one (its URL is `/categories/%23needs-photo/`), so that page reads "Not found", is marked `noindex`, and its feeds list no posts.
+
+Hugo merges tags that differ only in case. A tag's page and the tree use the spelling of the newest post with that tag, and each post page uses its own, so spell each tag one way.
 
 ## Fonts
 

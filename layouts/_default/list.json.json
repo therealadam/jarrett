@@ -1,0 +1,43 @@
+{{- /* micro.blog's theme-blank layouts/_default/list.json.json (commit 2f25508), changed so a tag's feed lists the same posts as its page
+     (each once, with the tags under it, and nothing for an internal #name tag) and "tags" leaves out internal tags. */ -}}
+{{- $pages := .Pages -}}
+{{- $title := .Title -}}
+{{- if eq .Kind "term" -}}
+  {{- $tag := partialCached "tags/term.html" . .RelPermalink -}}
+  {{- $pages = cond $tag.internal (slice) $tag.pages -}}
+  {{- $title = cond $tag.internal .Site.Title $tag.name -}}
+{{- end -}}
+{
+  "version": "https://jsonfeed.org/version/1",
+  "title": {{ if eq  $title  .Site.Title }}{{ .Site.Title | jsonify }}{{ else }}{{ printf `%s on %s` $title .Site.Title | jsonify }}{{ end }},
+  "icon": "{{ .Site.Params.author.avatar }}",
+  "home_page_url": "{{ .Site.BaseURL }}",
+  "feed_url": "{{ .Site.BaseURL }}feed.json",
+  "items": [
+    {{- $len := (len $pages) -}}
+    {{ range $index, $value := $pages }}
+      {
+        {{ if .Params.guid -}}
+        "id": "{{ .Params.guid }}",
+        {{- else -}}
+        "id": "{{ .Permalink }}",
+        {{- end }}
+        {{ if .Title -}}
+        "title": {{ .Title | jsonify }},
+        {{- end -}}
+        {{- $s := .Content | jsonify -}}
+        {{- $s := replace $s "\\u003c" "<" -}}
+        {{- $s := replace $s "\\u003e" ">" -}}
+        {{- $s := replace $s "\\u0026" "&" }}
+        "content_html": {{ $s }},
+        "date_published": "{{ .Date.Format "2006-01-02T15:04:05-07:00" }}",
+        "url": "{{ .Permalink }}"
+        {{- with partial "tags/public.html" . -}}
+        ,
+        "tags": {{ . | jsonify }}
+        {{- end }}
+      }
+      {{- if ne (add $index 1) $len -}},{{- end -}}
+    {{ end }}
+  ]
+}

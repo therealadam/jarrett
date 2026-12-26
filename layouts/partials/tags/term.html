@@ -1,0 +1,33 @@
+{{- /* What a tag's archive page shows: given the term page, returns
+     internal: the tag starts with # (Ghost), so its page and feeds list nothing
+     name: the tag as posts spell it, such as Recipes/Italian
+     pages: posts with this tag or a tag under it (Recipes lists Recipes/Italian too, as in Bear), newest first, each once
+     children: the tags one level down, such as Recipes/Italian on the Recipes page
+   Hugo's own list for a nested term repeats posts (0.91 and 0.140 on the parent, 0.117 on the child), so this rebuilds it from the posts. */ -}}
+{{- $key := lower (trim (string .Data.Term) " ") -}}
+{{- $internal := hasPrefix $key "#" -}}
+{{- $depth := len (split $key "/") -}}
+{{- $posts := where site.RegularPages "Type" "post" -}}
+{{- $names := slice -}}
+{{- $name := "" -}}
+{{- $children := slice -}}
+{{- if not $internal -}}
+  {{- range $posts -}}
+    {{- range partial "tags/public.html" . -}}
+      {{- $tag := lower . -}}
+      {{- if or (eq $tag $key) (hasPrefix $tag (printf "%s/" $key)) -}}
+        {{- if not (in $names .) -}}{{- $names = $names | append . -}}{{- end -}}
+        {{- $levels := split . "/" -}}
+        {{- if not $name -}}{{- $name = delimit (first $depth $levels) "/" -}}{{- end -}}
+        {{- if gt (len $levels) $depth -}}
+          {{- $child := delimit (first (add $depth 1) $levels) "/" -}}
+          {{- $known := false -}}
+          {{- range $children -}}{{- if eq (lower .) (lower $child) -}}{{- $known = true -}}{{- end -}}{{- end -}}
+          {{- if not $known -}}{{- $children = $children | append $child -}}{{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $pages := where $posts "Params.categories" "intersect" $names -}}
+{{- return (dict "internal" $internal "name" ($name | default .Title) "pages" $pages.ByDate.Reverse "children" (sort $children)) -}}

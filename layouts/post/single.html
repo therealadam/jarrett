@@ -1,5 +1,5 @@
 {{ define "main" }}
-<div class="post h-entry {{ range .Params.categories }}{{ . | urlize | lower }} {{ end }}">
+<div class="post h-entry {{ range partial "tags/public.html" . }}{{ . | urlize | lower }} {{ end }}">
   {{ if or .Title .Params.audio }}
   <header class="post-header">
     {{ with .Params.audio }}
@@ -29,10 +29,10 @@
     {{ else if lt $days 3650 }}{{ $label = "Years ago" }}
     {{ end }}
     <a href="{{ .Permalink }}" class="post-date u-url"><time class="dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}" title="{{ .Date.Format "January 2, 2006" }}" data-approximate>{{ $label }}</time></a>
-    {{ with .GetTerms "categories" }}
+    {{ with partial "tags/public.html" . }}
     <ul class="post-tags">
       {{ range . }}
-      <li><a href="{{ .RelPermalink }}" class="category">{{ .LinkTitle }}</a></li>
+      <li>{{ partial "tags/trail.html" . }}</li>
       {{ end }}
     </ul>
     {{ end }}

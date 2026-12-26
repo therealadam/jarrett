@@ -2,6 +2,7 @@
 title: A weekend in Marfa
 date: 2026-05-10T12:00:00-05:00
 photos: ["/photos/photo-6.jpg", "/photos/photo-5.jpg"]
+categories: ["Travels/Texas", "Photos"]
 ---
 Drove out west for a long weekend. Big sky, small town, lots of art I didn't understand and liked anyway.
 

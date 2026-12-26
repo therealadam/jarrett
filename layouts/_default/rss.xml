@@ -1,0 +1,34 @@
+{{- /* micro.blog's theme-blank layouts/_default/rss.xml (commit 2f25508), changed so a tag's feed lists the same posts as its page:
+     each once, with the tags under it, and nothing for an internal #name tag. */ -}}
+{{- $pages := .Pages -}}
+{{- $title := .Title -}}
+{{- if eq .Kind "term" -}}
+  {{- $tag := partialCached "tags/term.html" . .RelPermalink -}}
+  {{- $pages = cond $tag.internal (slice) $tag.pages -}}
+  {{- $title = cond $tag.internal .Site.Title $tag.name -}}
+{{- end -}}
+<rss version="2.0">
+  <channel>
+    <title>{{ if eq  $title  .Site.Title }}{{ .Site.Title }}{{ else }}{{ with $title }}{{.}} on {{ end }}{{ .Site.Title }}{{ end }}</title>
+    <link>{{ .Permalink }}</link>
+    <description></description>
+    {{ with .Site.LanguageCode }}
+    <language>{{.}}</language>
+    {{ end }}
+    <lastBuildDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
+    {{ range $pages }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      {{ with .Site.Params.author.email }}<author>{{.}}{{ with $.Site.Params.author.name }} ({{.}}){{end}}</author>{{end}}
+      {{- if .Params.guid }}
+      <guid>{{ .Params.guid }}</guid>
+      {{- else -}}
+      <guid>{{ .Permalink }}</guid>
+      {{- end }}
+      <description>{{ .Content | html }}</description>
+    </item>
+    {{ end }}
+  </channel>
+</rss>

@@ -1,4 +1,67 @@
 {{ define "main" }}
+{{ if eq .Kind "term" }}
+{{ $tag := partialCached "tags/term.html" . .RelPermalink }}
+{{ if $tag.internal }}
+{{/* Internal tags (#name) are never shown. Hugo still builds their pages, so this one says nothing about the tag or its posts. */}}
+<div class="archive">
+  <h2 class="p-name category-title">Not found</h2>
+</div>
+{{ else }}
+<div class="archive h-feed">
+  <h2 class="p-name category-title">{{ partial "tags/trail.html" $tag.name }}</h2>
+  {{ with .Description }}
+  <div class="list-description">{{ . | markdownify }}</div>
+  {{ end }}
+  {{ with $tag.children }}
+  <ul class="post-tags tag-children" aria-label="Tags under {{ $tag.name }}">
+    {{ range . }}
+    {{ $levels := split . "/" }}
+    <li>{{ with partial "tags/page.html" . }}<a href="{{ .RelPermalink }}" class="category">{{ index $levels (sub (len $levels) 1) }}</a>{{ else }}<span>{{ index $levels (sub (len $levels) 1) }}</span>{{ end }}</li>
+    {{ end }}
+  </ul>
+  {{ end }}
+  {{ $paginator := .Paginate $tag.pages }}
+  {{ range $paginator.Pages }}
+  {{ partial "post-preview.html" . }}
+  {{ end }}
+</div>
+{{ partial "pagination.html" . }}
+{{ end }}
+{{ else if eq .Kind "taxonomy" }}
+{{/* Every public tag as a tree, parents before their children, each with how many posts it or a tag under it holds. */}}
+{{ $counts := dict }}
+{{ $names := dict }}
+{{ range where site.RegularPages "Type" "post" }}
+  {{ $seen := slice }}
+  {{ range partial "tags/public.html" . }}
+    {{ $path := "" }}
+    {{ range $i, $level := split . "/" }}
+      {{ $path = cond (eq $i 0) $level (printf "%s/%s" $path $level) }}
+      {{/* Sort on the name with / as \x01, so Recipes/Italian follows Recipes and not Recipes-Old. */}}
+      {{ $key := replace (lower $path) "/" "\x01" }}
+      {{ if not (in $seen $key) }}
+        {{ $seen = $seen | append $key }}
+        {{ $counts = merge $counts (dict $key (add (index $counts $key | default 0) 1)) }}
+        {{ if not (index $names $key) }}{{ $names = merge $names (dict $key $path) }}{{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+<div class="archive">
+  <h2 class="p-name category-title">Tags</h2>
+  <ul class="tag-tree">
+    {{ range $key, $count := $counts }}
+    {{ $path := index $names $key }}
+    {{ $levels := split $path "/" }}
+    {{ $level := index $levels (sub (len $levels) 1) }}
+    <li{{ if eq (len $levels) 1 }} class="tag-root"{{ end }} style="--depth: {{ sub (len $levels) 1 }}">
+      {{ with partial "tags/page.html" $path }}<a href="{{ .RelPermalink }}" title="{{ $path }}">{{ $level }}</a>{{ else }}<span title="{{ $path }}">{{ $level }}</span>{{ end }}
+      <span class="tag-count">{{ $count }}</span>
+    </li>
+    {{ end }}
+  </ul>
+</div>
+{{ else }}
 <div class="archive h-feed">
   <h2 class="p-name category-title">{{ .Title }}</h2>
   {{ with .Description }}
@@ -10,4 +73,5 @@
   {{ end }}
 </div>
 {{ partial "pagination.html" . }}
+{{ end }}
 {{ end }}

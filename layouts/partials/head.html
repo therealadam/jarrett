@@ -2,7 +2,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="twitter:card" content="summary">
-  {{ with .Title }}
+  {{- $hidden := partial "tags/hidden.html" . }}
+  {{- if $hidden }}
+  <meta name="robots" content="noindex">
+  {{- end }}
+  {{ with cond $hidden "" .Title }}
   <meta name="twitter:title" content="{{ . }}">
   <meta property="og:title" content="{{ . }}">
   {{ else }}
@@ -24,7 +28,7 @@
   <meta name="twitter:image" content="{{ . }}">
   <meta property="og:image" content="{{ . }}">
   {{ end }}
-  <title>{{ block "title" . }}{{ if .IsHome }}{{ .Site.Title }}{{ else if .Title }}{{ .Title }} | {{ .Site.Title }}{{ else }}{{ delimit (split .Summary " " | first 5) " " }} … | {{ .Site.Title }}{{ end }}{{ end }}</title>
+  <title>{{ block "title" . }}{{ if .IsHome }}{{ .Site.Title }}{{ else if partial "tags/hidden.html" . }}Not found | {{ .Site.Title }}{{ else if .Title }}{{ .Title }} | {{ .Site.Title }}{{ else }}{{ delimit (split .Summary " " | first 5) " " }} … | {{ .Site.Title }}{{ end }}{{ end }}</title>
   <link rel="canonical" href="{{ .Permalink }}">
   {{ $fonts := partial "fonts.html" . }}
   <link rel="preconnect" href="https://fonts.googleapis.com">

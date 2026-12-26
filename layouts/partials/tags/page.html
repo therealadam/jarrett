@@ -1,0 +1,7 @@
+{{- /* The archive page for a tag name such as Recipes/Italian, or nothing when no post uses that tag or a tag under it.
+     Hugo 0.140 and later find a term by its name, and 0.91 and 0.117 by its urlized name, so this tries both. */ -}}
+{{- $page := site.GetPage (printf "/categories/%s" .) -}}
+{{- if not $page -}}
+  {{- $page = site.GetPage (printf "/categories/%s" (urlize .)) -}}
+{{- end -}}
+{{- return $page -}}

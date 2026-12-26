@@ -1,0 +1,11 @@
+{{- /* A tag name as its levels, Recipes / Italian, each linked to its archive page when it has one. A parent that no post uses on its own has no page in Hugo, so it shows as plain text. */ -}}
+{{- $path := "" -}}
+{{- range $i, $level := split . "/" -}}
+  {{- $path = cond (eq $i 0) $level (printf "%s/%s" $path $level) -}}
+  {{- if $i }}<span class="tag-sep" aria-hidden="true">/</span>{{ end -}}
+  {{- with partial "tags/page.html" $path -}}
+    <a href="{{ .RelPermalink }}" class="category">{{ $level }}</a>
+  {{- else -}}
+    <span>{{ $level }}</span>
+  {{- end -}}
+{{- end -}}

@@ -808,7 +808,8 @@ input:focus-visible {
   flex-wrap: wrap;
 }
 
-.post-tags a {
+/* One pill per tag; a nested tag (Recipes/Italian) links each of its levels inside the pill. */
+.post-tags li {
   font-family: var(--font-sans);
   font-size: 0.75rem;
   letter-spacing: 0.08em;
@@ -818,6 +819,45 @@ input:focus-visible {
   border-radius: 999px;
   display: inline-block;
   padding: 4px 12px;
+}
+
+.post-tags a {
+  color: inherit;
+}
+
+.tag-sep {
+  margin: 0 0.4em;
+  opacity: 0.6;
+}
+
+.category-title .tag-sep {
+  margin: 0 0.25em;
+}
+
+.tag-children {
+  margin: 0 0 32px;
+}
+
+.tag-tree {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: var(--font-sans);
+}
+
+.tag-tree li {
+  padding: 4px 0 4px calc(var(--depth, 0) * 1.5em);
+}
+
+.tag-tree .tag-root {
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.tag-count {
+  color: var(--text-muted);
+  font-size: 0.85em;
+  margin-left: 0.4em;
 }
 
 .reply-buttons {

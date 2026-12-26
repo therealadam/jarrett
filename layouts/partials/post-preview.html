@@ -1,4 +1,4 @@
-<div class="post-preview h-entry {{ range .Params.categories }}{{ . | urlize | lower }} {{ end }}">
+<div class="post-preview h-entry {{ range partial "tags/public.html" . }}{{ . | urlize | lower }} {{ end }}">
   {{/* Listings show no dates (CAL-65); the hidden time keeps the h-entry's publish date for feed readers. */}}
   <time class="dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}" hidden></time>
   {{ if .Title }}
