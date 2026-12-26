@@ -1,0 +1,43 @@
+{{- /*
+  /blyg/source.json: every post as its source and rendered HTML, for the
+  external bridge that publishes the blyg (https://blygger.org/spec/0.4/).
+  Hugo keeps nothing between builds, so ids, versions, and withdrawals live
+  in the bridge's ledger; this file is only the current state of the site.
+
+  Off until params.blyg_origin is set. Off, it says so with "enabled": false
+  and no posts, so the bridge can tell "export turned off" from "every post
+  was deleted" and withdraw nothing.
+
+  content_html is self-contained (§5.2): protocol-relative URLs get https:,
+  root-relative ones the site's base URL, and in-page anchors (footnotes)
+  the post's permalink.
+*/ -}}
+{{- $enabled := ne (trim (string (site.Params.blyg_origin | default "")) " ") "" -}}
+{{- $base := strings.TrimSuffix "/" site.BaseURL -}}
+{{- $utc := "2006-01-02T15:04:05Z" -}}
+{{- $posts := slice -}}
+{{- if $enabled -}}
+  {{- range (where site.RegularPages "Type" "post").ByDate.Reverse -}}
+    {{- $html := string .Content -}}
+    {{- $html = replaceRE `(\s(?:href|src|poster)=["'])//` "${1}https://" $html -}}
+    {{- $html = replaceRE `(\s(?:href|src|poster)=["'])/([^/])` (printf "${1}%s/${2}" $base) $html -}}
+    {{- $html = replaceRE `(\s(?:href|src|poster)=["'])#` (printf "${1}%s#" .Permalink) $html -}}
+    {{- $posts = $posts | append (dict
+        "url" .Permalink
+        "title" .Title
+        "published" (.Date.UTC.Format $utc)
+        "updated" (.Lastmod.UTC.Format $utc)
+        "content_md" .RawContent
+        "content_html" $html
+      ) -}}
+  {{- end -}}
+{{- end -}}
+{{- dict
+    "enabled" $enabled
+    "site" site.BaseURL
+    "title" site.Title
+    "author" (dict "name" (site.Author.name | default "") "avatar" (site.Author.avatar | default ""))
+    "blyg_origin" (site.Params.blyg_origin | default "")
+    "count" (len $posts)
+    "posts" $posts
+  | jsonify -}}

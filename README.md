@@ -13,6 +13,7 @@ A custom [micro.blog](https://micro.blog) theme, synced via GitHub.
 - `layouts/list.archivehtml.html` — `/archive/`, rendered with the layout named in `params.archive_style`
 - `layouts/list.photoshtml.html` — `/photos/`, a grid of every photo (not just the first of each post) linking back to its post; replaces micro.blog's built-in photos template. `layouts/partials/gallery-photos.html` picks the photos out of a post and skips non-image attachments
 - `layouts/shortcodes/bookshelves.html` + `static/js/bookshelf.js` — `{{< bookshelves >}}` renders every bookshelf as a cover grid with a nav to switch shelves (`shelf="..."` for just one). Clicking a book pulls it onto its own row with a list of posts that link to its ISBN (micro.blog's `books` front matter). Shelf names come from `params.bookshelf_labels` (shelf key → name), else built-in defaults, else the key capitalized (`finished` → Finished). It isn't called `bookshelf` because the "Bookshelf shortcode" plug-in's `bookshelf` shortcode overrides the theme's. Replaces the bookshelf plug-in's shortcode
+- `layouts/index.blygsource.json` — `/blyg/source.json`, the post export for publishing a blyg (see Blygger below)
 - `layouts/list.archive<layout>.html` — a preview of every archive layout at `/archive/<layout>/`; their output formats are declared in `config.json`
 - `layouts/partials/archive.html` and `layouts/partials/archive/` — the archive layouts (classic, ledger, rhythm, lanes, almanac, index, quilt, receipt) and shared pieces: post classification (titled, note, photo, photos), thumbnails, year links
 - `layouts/partials/` — shared header, footer, head (including the font pairing and page layout), post preview, pagination
@@ -90,6 +91,17 @@ A toolbar for trying the font pairings, page layouts, color schemes, and archive
 - **Reset** returns to the site's configured font, page layout, color scheme, and archive layout.
 
 It's all in `static/js/theme.js` (toolbar built on demand) and the `.tinker` block in `main.css`. The fonts, page layouts, color schemes, and archive list reach the script through the `theme-options` JSON in `layouts/partials/head.html`; add a new archive layout to that list too.
+
+## Blygger
+
+The theme provides the Micro.blog half of publishing the site as a [blyg](https://blygger.org/spec/0.4/). Set `blyg_origin` in the theme settings, or in `config.json` → `params.blyg_origin`, to the blyg's address (such as `https://blyg.therealadam.com/`). It's empty, and so off, by default. When it's set:
+
+- every page's `<head>` carries `<link rel="blyg" href="…">`, so a Blygger reader handed any page or post URL finds the blyg (spec §12.1 step 4)
+- `/blyg/source.json` (`layouts/index.blygsource.json`) exports every post with its permalink, UTC dates, title, raw markdown, and rendered HTML with every URL made absolute
+
+When it's off, `/blyg/source.json` says `"enabled": false` and lists no posts. That way a bridge can tell an export that's turned off from a site that deleted every post.
+
+The theme can't publish the blyg itself. Blygger requires a random id for every post that never changes, a version number that goes up with each edit, and a "withdrawn" document that stays up after a post is deleted. Hugo keeps nothing between builds, so it can't remember any of that. An external bridge reads `source.json`, keeps those records in a ledger, and publishes the blyg at `blyg_origin`. Micro.blog already serves every file with `Access-Control-Allow-Origin: *`.
 
 ## Buttondown
 

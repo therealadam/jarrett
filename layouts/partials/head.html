@@ -30,6 +30,9 @@
   {{ end }}
   <title>{{ block "title" . }}{{ if .IsHome }}{{ .Site.Title }}{{ else if partial "tags/hidden.html" . }}Not found | {{ .Site.Title }}{{ else if .Title }}{{ .Title }} | {{ .Site.Title }}{{ else }}{{ delimit (split .Summary " " | first 5) " " }} … | {{ .Site.Title }}{{ end }}{{ end }}</title>
   <link rel="canonical" href="{{ .Permalink }}">
+  {{- with trim (string (site.Params.blyg_origin | default "")) " " }}
+  <link rel="blyg" href="{{ . }}">
+  {{- end }}
   {{ $fonts := partial "fonts.html" . }}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -79,8 +79,15 @@ disableKinds = ["RSS", "sitemap", "robotsTXT"]
   isHTML = true
   notAlternative = true
 
+[outputFormats.BlygSource]
+  mediaType = "application/json"
+  path = "blyg"
+  baseName = "source"
+  isPlainText = true
+  notAlternative = true
+
 [outputs]
-  home = ["HTML", "ArchiveHTML", "PhotosHTML", "ArchiveClassic", "ArchiveLedger", "ArchiveRhythm", "ArchiveLanes", "ArchiveAlmanac", "ArchiveIndex", "ArchiveQuilt", "ArchiveReceipt"]
+  home = ["HTML", "BlygSource", "ArchiveHTML", "PhotosHTML", "ArchiveClassic", "ArchiveLedger", "ArchiveRhythm", "ArchiveLanes", "ArchiveAlmanac", "ArchiveIndex", "ArchiveQuilt", "ArchiveReceipt"]
 
 [markup.goldmark.renderer]
   unsafe = true
@@ -91,6 +98,7 @@ disableKinds = ["RSS", "sitemap", "robotsTXT"]
   font_style = "fraunces"
   color_style = "martini"
   layout_style = "masthead"
+  blyg_origin = "https://blyg.example/"
   itunes_description = "Preview of the Jarrett micro.blog theme."
 
 [author]

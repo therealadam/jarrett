@@ -26,6 +26,12 @@
 			"label": "Color scheme, each with a light and dark palette: flexoki, solarized, nord, rosepine, newsprint, martini, gulf (try any with tinker mode: ?tinker or press t)",
 			"placeholder": "martini",
 			"type": "string"
+		},
+		{
+			"field": "params.blyg_origin",
+			"label": "Blygger origin, such as https://blyg.therealadam.com/ (empty turns it off). When set, every page links to that blyg and /blyg/source.json exports every post for the bridge that publishes it",
+			"placeholder": "",
+			"type": "string"
 		}
 	]
 }
