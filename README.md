@@ -101,7 +101,7 @@ The theme provides the Micro.blog half of publishing the site as a [blyg](https:
 
 When it's off, `/blyg/source.json` says `"enabled": false` and lists no posts. That way a bridge can tell an export that's turned off from a site that deleted every post.
 
-The theme can't publish the blyg itself. Blygger requires a random id for every post that never changes, a version number that goes up with each edit, and a "withdrawn" document that stays up after a post is deleted. Hugo keeps nothing between builds, so it can't remember any of that. An external bridge reads `source.json`, keeps those records in a ledger, and publishes the blyg at `blyg_origin`. Micro.blog already serves every file with `Access-Control-Allow-Origin: *`.
+The theme can't publish the blyg itself. Blygger requires a random id for every post that never changes, a version number that goes up with each edit, and a "withdrawn" document that stays up after a post is deleted. Hugo keeps nothing between builds, so it can't remember any of that. The bridge, [therealadam/blyg-bridge](https://github.com/therealadam/blyg-bridge), reads `source.json` every hour, keeps those records, and publishes the blyg at `blyg_origin` on Cloudflare Pages. Micro.blog already serves every file with `Access-Control-Allow-Origin: *`.
 
 ## Buttondown
 
