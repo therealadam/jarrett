@@ -29,17 +29,17 @@ Pick the `/archive/` layout with `archive_style`: `classic`, `ledger`, `rhythm` 
 
 ## Tags
 
-Micro.blog categories are the theme's tags. There's one kind of tag, as in Ghost, and its name says how it shows:
+Micro.blog categories are the theme's tags. There's one kind of tag, as in Ghost, and the first letter of its name says whether it shows:
 
-- `Essays` is a public tag.
-- `Recipes/Italian` nests under `Recipes`, as in Bear, to any depth. Leave out Bear's leading `#` and the spaces around `/`.
-- `#needs-photo` or `#triage/later` is internal, as in Ghost: a `#` as the first character hides the tag everywhere.
+- `Food` or `Travels/Japan` starts with a capital, so it's public.
+- `things` or `cars/porsche` starts with a lowercase letter, so it's internal and never shows. A name that starts with a digit or symbol is public.
+- A slash nests a tag, as in Bear, to any depth: `Travels/Japan` sits under `Travels`. Leave out Bear's leading `#` and the spaces around `/`.
 
-Post pages show public tags as `Recipes / Italian`, linking each level that has a page. A tag's page lists its posts and the posts of every tag under it, each once, and links to the tags one level down. `/categories/` shows every public tag as a tree with post counts. A parent that no post uses on its own, such as `Recipes` when posts only use `Recipes/Italian`, has no page because Hugo builds pages only for tags that posts use, so it shows as plain text.
+Post pages show public tags as `Travels / Japan`, linking each level that has a page. A tag's page lists its posts and the posts of every tag under it, each once, and links to the tags one level down. `/categories/` shows every public tag as a tree with post counts. A parent that no post uses on its own, such as `Travels` when posts only use `Travels/Japan`, has no page because Hugo builds pages only for tags that posts use, so it shows as plain text.
 
-Internal tags never show on pages, in CSS classes, or in `feed.json`'s `tags`. Hugo still builds a page and feeds for each one (its URL is `/categories/%23needs-photo/`), so that page reads "Not found", is marked `noindex`, and its feeds list no posts.
+Internal tags never show on pages, in CSS classes, or in `feed.json`'s `tags`. Hugo still builds a page and feeds for each one, so that page reads "Not found", is marked `noindex`, and its feeds list no posts.
 
-Hugo merges tags that differ only in case. A tag's page and the tree use the spelling of the newest post with that tag, and each post page uses its own, so spell each tag one way.
+Hugo merges tags that differ only in case, so `Things` and `things` share one page. That page lists only the posts tagged `Things`. A tag's page and the tree use the spelling of the newest post with that tag, so spell each public tag one way.
 
 ## Fonts
 

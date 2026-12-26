@@ -1,5 +1,5 @@
 {{- /* micro.blog's theme-blank layouts/_default/rss.xml (commit 2f25508), changed so a tag's feed lists the same posts as its page:
-     each once, with the tags under it, and nothing for an internal #name tag. */ -}}
+     each once, with the tags under it, and nothing for an internal tag. */ -}}
 {{- $pages := .Pages -}}
 {{- $title := .Title -}}
 {{- if eq .Kind "term" -}}

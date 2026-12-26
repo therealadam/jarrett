@@ -1,8 +1,9 @@
-{{- /* A post's public tags: its categories without the internal ones. As in Ghost, a tag whose name starts with # is internal and never shown. A slash nests a tag, as in Bear: Recipes/Italian. */ -}}
+{{- /* A post's public tags: its categories without the internal ones. A tag that starts with a lowercase letter, such as things or cars/porsche, is internal and never shown; one that starts with anything else, such as Food or Travels/Japan, is public. A slash nests a tag, as in Bear. */ -}}
 {{- $tags := slice -}}
 {{- range .Params.categories -}}
   {{- $tag := trim (string .) " " -}}
-  {{- if and $tag (not (hasPrefix $tag "#")) -}}
+  {{- $first := substr $tag 0 1 -}}
+  {{- if and $tag (not (and (ne (lower $first) (upper $first)) (eq $first (lower $first)))) -}}
     {{- $tags = $tags | append $tag -}}
   {{- end -}}
 {{- end -}}

@@ -1,4 +1,4 @@
-{{- /* Whether this is the archive page of an internal tag (#name), which the head keeps out of search and titles "Not found". */ -}}
+{{- /* Whether this is the archive page of an internal tag, which the head keeps out of search and titles "Not found". */ -}}
 {{- $hidden := false -}}
 {{- if eq .Kind "term" -}}
   {{- $hidden = (partialCached "tags/term.html" . .RelPermalink).internal -}}

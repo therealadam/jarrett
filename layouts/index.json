@@ -1,4 +1,4 @@
-{{- /* micro.blog's theme-blank layouts/index.json (commit 2f25508), changed only to leave internal (#name) tags out of "tags". */ -}}
+{{- /* micro.blog's theme-blank layouts/index.json (commit 2f25508), changed only to leave internal tags out of "tags". */ -}}
 {
 	"version": "https://jsonfeed.org/version/1",
 	"title": {{ .Site.Title | jsonify }},

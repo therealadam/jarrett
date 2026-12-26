@@ -2,7 +2,7 @@
 {{ if eq .Kind "term" }}
 {{ $tag := partialCached "tags/term.html" . .RelPermalink }}
 {{ if $tag.internal }}
-{{/* Internal tags (#name) are never shown. Hugo still builds their pages, so this one says nothing about the tag or its posts. */}}
+{{/* Internal tags (a lowercase first letter) are never shown. Hugo still builds their pages, so this one says nothing about the tag or its posts. */}}
 <div class="archive">
   <h2 class="p-name category-title">Not found</h2>
 </div>
