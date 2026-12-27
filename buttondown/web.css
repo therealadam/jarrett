@@ -2,40 +2,46 @@
  * Jarrett theme for Buttondown archives (the "web" CSS).
  * Paste into Buttondown → Settings → Archives → Custom CSS,
  * or set the `web_css` field on the newsletter via the API.
- * Palette mirrors static/css/main.css (Flexoki-based).
+ * Matches the blog's defaults: fraunces fonts, masthead layout, and martini colors (see static/css/main.css).
  */
 
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..800&family=Inter:wght@400..700&display=swap");
+
+/* Martini colors from static/css/main.css ([data-colors="martini"]) mapped onto Buttondown's tokens */
 :root {
-  --color-action: #bc5215;
-  --color-background: #fffcf0;
-  --color-background-card: #f2f0e5;
-  --color-background-offset: #e6e4d9;
-  --color-foreground: #100f0f;
-  --color-foreground-offset: #66655f;
-  --color-foreground-offset-2: #66655f;
+  --color-action: #c8202b;
+  --color-background: #faf8f3;
+  --color-background-card: #f3f0e8;
+  --color-background-offset: #e7e4dc;
+  --color-foreground: #111111;
+  --color-foreground-offset: #5c5a55;
+  --color-foreground-offset-2: #5c5a55;
 
-  --font-brand: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-prose: Charter, "Iowan Old Style", "Source Serif Pro", Georgia, serif;
+  /* Fraunces pairing ([data-font="fraunces"]): Fraunces for prose and titles, Inter for labels */
+  --font-brand: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-prose: "Fraunces", Georgia, serif;
   --width-content: 680px;
+  /* Post date, title, and description sit flush left, as on the blog */
+  --text-header-alignment: left;
 
-  --jarrett-accent-hover: #5e409d;
-  --jarrett-tag: #1f766f;
-  --jarrett-rainbow: linear-gradient(90deg, #af3029, #bc5215, #ad8301, #66800b, #24837b, #205ea6, #5e409d, #a02f6f);
+  --jarrett-accent-hover: #1d6aa8;
+  --jarrett-selection: #e6ebf2;
+  --jarrett-navy: #0b2a4a;
+  --jarrett-stripe: linear-gradient(180deg, #0b2a4a 0 25%, #3aa0dc 25% 50%, #d52b1e 50% 75%, #ffffff 75%);
 }
 
 @media (prefers-color-scheme: dark) {
   :root.supports-dark-mode {
-    --color-action: #d0a215;
-    --color-background: #1a1623;
-    --color-background-card: #221d2e;
-    --color-background-offset: #2f2a3d;
-    --color-foreground: #cecdc3;
-    --color-foreground-offset: #8f8d87;
-    --color-foreground-offset-2: #8f8d87;
+    --color-action: #ff5a4f;
+    --color-background: #0a0a0a;
+    --color-background-card: #141414;
+    --color-background-offset: #262626;
+    --color-foreground: #ece9e2;
+    --color-foreground-offset: #9a978f;
+    --color-foreground-offset-2: #9a978f;
 
-    --jarrett-accent-hover: #ce5d97;
-    --jarrett-tag: #879a39;
-    --jarrett-rainbow: linear-gradient(90deg, #d14d41, #da702c, #d0a215, #879a39, #3aa99f, #4385be, #8b7ec8, #ce5d97);
+    --jarrett-accent-hover: #4fb3ea;
+    --jarrett-selection: #172233;
   }
 }
 
@@ -43,35 +49,28 @@ body {
   background: var(--color-background);
   color: var(--color-foreground);
   font-family: var(--font-prose);
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1.55;
   hyphens: auto;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Rainbow bar across the top */
-body::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: var(--jarrett-rainbow);
-  pointer-events: none;
-  z-index: 10;
-}
-
 ::selection {
-  background: var(--color-background-offset);
+  background: var(--jarrett-selection);
 }
 
 a {
+  color: var(--color-action);
   text-decoration: none;
 }
 
-/* Underline links in running text; in dark mode the accent is too close to body text to rely on color */
-.email-body a:not(.buttondown-button):not(.buttondown-custom-button) {
+a:hover {
+  color: var(--jarrett-accent-hover);
+  text-decoration: underline;
+}
+
+/* Links in running text get an underline so they don't rely on color alone */
+.email-body-content a:not(.buttondown-button):not(.buttondown-custom-button) {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.15em;
@@ -85,23 +84,120 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-a:hover {
-  color: var(--jarrett-accent-hover);
-  text-decoration: underline;
+/* Masthead header ([data-layout="masthead"]): title on the left, small-caps nav on the right, lined up with the text column */
+
+.header-navigation {
+  box-sizing: border-box;
+  max-width: calc(var(--width-content) + 2 * var(--space));
+  align-items: center;
+  padding: 28px var(--space) 16px;
 }
 
-/* Header */
+.header-brand {
+  text-transform: none;
+}
 
-.header-brand-name,
-.newsletter-name {
-  font-family: var(--font-brand);
-  font-weight: 500;
+.header-brand-name {
+  font-family: var(--font-prose);
+  font-size: 1.25rem;
+  font-weight: 700;
   letter-spacing: -0.01em;
+  line-height: 1.15;
+  white-space: normal;
+  text-wrap: balance;
 }
 
 .header-navigation-link {
-  display: inline-block;
-  padding: 6px 0;
+  font-family: var(--font-brand);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.header-navigation-link:not(.header-navigation-link--subscribe) {
+  color: var(--color-foreground-offset);
+}
+
+.header-navigation-link:not(.header-navigation-link--subscribe):hover {
+  color: var(--jarrett-accent-hover);
+  background: none;
+}
+
+/* Phones: the title and the menu button share one row */
+@media (width <= 600px) {
+  .header-navigation-content {
+    flex-wrap: nowrap;
+  }
+
+  .header-brand-name {
+    font-size: 1.05rem;
+  }
+}
+
+/* Text-only nav, as on the blog, so the long newsletter name keeps room on wide screens (phones get Buttondown's menu sheet) */
+@media (width > 600px) {
+  .header-navigation-nav {
+    gap: 2px;
+  }
+
+  .header-navigation-link {
+    padding: 8px 10px;
+  }
+
+  .header-navigation-link svg {
+    display: none;
+  }
+
+  .archive-search-trigger,
+  .archive-search-trigger:hover {
+    background: none;
+  }
+}
+
+/* Subscribe buttons. Buttondown paints white text on the accent, which fails contrast on the dark-mode red; the page color passes in both. */
+
+.header-navigation-link--subscribe,
+.archive__button {
+  font-family: var(--font-brand) !important;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  border-radius: 4px !important;
+  color: var(--color-background) !important;
+}
+
+.header-navigation-link--subscribe:hover,
+.archive__button:hover {
+  background-color: var(--jarrett-accent-hover) !important;
+  transform: none;
+  text-decoration: none;
+}
+
+/* Buttondown fades the button to 50% until an email is typed, which leaves its label unreadable */
+:is(#subscribe-form, .buttondown-subscribe-form, .subscribe-form, .subscribe-modal-body) .archive__button.disabled {
+  opacity: 1;
+}
+
+/* One form per post: when the email embeds its own subscribe form, hide the archive's generic one after it */
+body:has(.email-body .buttondown-subscribe-form) .card-container:has(> #subscribe-form) {
+  display: none;
+}
+
+.card input.archive__input,
+.archive__input {
+  font-family: var(--font-brand);
+  font-size: 0.95rem;
+  color: var(--color-foreground);
+  background: var(--color-background);
+  border: 1px solid var(--color-foreground-offset);
+  border-radius: 4px;
+}
+
+.archive__input:focus {
+  border-color: var(--color-action);
+}
+
+/* Buttondown scopes its label color with this ID list, so ours has to match it */
+:is(#subscribe-form, .buttondown-subscribe-form, .subscribe-form, .subscribe-modal-body) .field-label {
   font-family: var(--font-brand);
   font-size: 0.75rem;
   font-weight: 600;
@@ -110,29 +206,29 @@ a:hover {
   color: var(--color-foreground-offset);
 }
 
-.header-navigation-link:hover {
-  color: var(--jarrett-accent-hover);
-  text-decoration: none;
+.card-container-header {
+  font-family: var(--font-prose);
+  font-style: italic;
+  color: var(--color-foreground-offset);
 }
 
-/* Archive index and post headers */
-
-.email-list .email {
-  border-bottom: 1px solid var(--color-background-offset);
-  padding-bottom: 1.5em;
-}
-
-.email-list .email:last-child {
-  border-bottom: none;
-}
+/* Archive index */
 
 .email-title,
 .subject {
   font-family: var(--font-prose);
-  font-weight: 500;
-  line-height: 1.2;
+  font-weight: 700;
+  line-height: 1.15;
   letter-spacing: -0.015em;
   text-wrap: balance;
+}
+
+.subject {
+  font-size: 2.1rem;
+}
+
+.email-title {
+  font-size: 1.5rem;
 }
 
 .email-link:hover .email-title {
@@ -140,41 +236,59 @@ a:hover {
 }
 
 .email-metadata,
-.email-detail-date {
+.email-body date,
+.post-navigation-direction,
+.related-emails-header,
+.related-email-date {
   font-family: var(--font-brand);
   font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-foreground-offset);
 }
 
+.post-navigation-direction {
+  color: var(--color-action);
+}
+
+.email-body-content {
+  margin-top: 32px;
+}
+
 .description {
+  text-align: left;
+  font-size: 1.15rem;
+}
+
+.description,
+.email-description {
+  font-family: var(--font-prose);
+  font-weight: 400;
+  font-style: italic;
   color: var(--color-foreground-offset);
 }
 
 /* Post body */
 
-.email-body {
+.email-body-content h1,
+.email-body-content h2,
+.email-body-content h3 {
   font-family: var(--font-prose);
-}
-
-.email-body h1,
-.email-body h2,
-.email-body h3 {
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.01em;
   margin: 1.8em 0 0.5em;
   text-wrap: balance;
 }
 
-.email-body h1 { font-size: 1.6em; }
-.email-body h2 { font-size: 1.35em; }
-.email-body h3 { font-size: 1.1em; font-style: italic; }
+.email-body-content h1 { font-size: 1.6em; }
+.email-body-content h2 { font-size: 1.35em; }
+.email-body-content h3 { font-size: 1.1em; font-style: italic; }
 
-.email-body h4,
-.email-body h5,
-.email-body h6 {
+.email-body-content h4,
+.email-body-content h5,
+.email-body-content h6 {
   font-family: var(--font-brand);
   font-size: 0.75rem;
   font-weight: 600;
@@ -184,14 +298,13 @@ a:hover {
   margin: 1.8em 0 0.5em;
 }
 
-.email-body img {
+.email-body-content img {
   max-width: 100%;
   height: auto;
   border-radius: 4px;
 }
 
-/* Blockquotes: italic with a soft accent bar in the margin */
-.email-body blockquote {
+.email-body-content blockquote {
   position: relative;
   margin: 1.5em 0;
   padding: 0;
@@ -200,7 +313,7 @@ a:hover {
   font-style: italic;
 }
 
-.email-body blockquote::before {
+.email-body-content blockquote::before {
   content: "";
   position: absolute;
   top: 0.3em;
@@ -212,83 +325,26 @@ a:hover {
   opacity: 0.6;
 }
 
-.email-body blockquote > :first-child { margin-top: 0; }
-.email-body blockquote > :last-child { margin-bottom: 0; }
+.email-body-content blockquote > :first-child { margin-top: 0; }
+.email-body-content blockquote > :last-child { margin-bottom: 0; }
 
-.email-body hr {
+.email-body-content hr,
+.email-list hr {
   border: none;
   border-top: 1px solid var(--color-background-offset);
   margin: 2em 0;
 }
 
-.email-body code,
-.email-body pre {
+.email-body-content code,
+.email-body-content pre {
   font-size: 0.85em;
 }
 
-.email-body pre {
+.email-body-content pre {
   background: var(--color-background-card);
   border-radius: 4px;
   padding: 12px 16px;
   overflow-x: auto;
-}
-
-/* Subscribe buttons and inputs */
-
-.buttondown-button,
-.archive__button,
-.archive__button--subscribe,
-.header-navigation-link--subscribe {
-  font-family: var(--font-brand);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  border-radius: 4px;
-  /* Buttondown's default white text fails contrast on the dark-mode gold accent */
-  color: var(--color-background) !important;
-}
-
-.buttondown-button:hover,
-.archive__button:hover {
-  background-color: var(--jarrett-accent-hover) !important;
-  border-color: var(--jarrett-accent-hover) !important;
-  text-decoration: none;
-}
-
-input[type="email"],
-input[type="text"] {
-  font: inherit;
-  font-size: 0.9rem;
-  color: var(--color-foreground);
-  background: transparent;
-  border: 1px solid var(--color-foreground-offset);
-  border-radius: 4px;
-}
-
-input[type="email"]:focus,
-input[type="text"]:focus {
-  border-color: var(--color-action);
-}
-
-/* Related emails, footer */
-
-.related-emails-header {
-  font-family: var(--font-brand);
-  font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-foreground-offset);
-}
-
-.related-email {
-  border-bottom: 1px solid var(--color-background-offset);
-}
-
-.related-email-date {
-  font-family: var(--font-brand);
-  font-size: 0.75rem;
-  color: var(--color-foreground-offset);
 }
 
 .footer {
@@ -300,4 +356,24 @@ input[type="text"]:focus {
 
 .footer a {
   color: var(--color-foreground-offset-2);
+}
+
+/* The livery stripe rides on top of the sticky header, and the subscribe card is a quiet outlined box. */
+
+.header-navigation-container::before {
+  content: "";
+  display: block;
+  height: 12px;
+  background: var(--jarrett-stripe);
+}
+
+.header-navigation-container,
+.header-navigation-container.is-scrolled {
+  border-bottom: 1px solid var(--color-background-offset);
+}
+
+.card {
+  background: none;
+  border: 1px solid var(--color-background-offset);
+  border-radius: 4px;
 }

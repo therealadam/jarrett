@@ -78,6 +78,8 @@ It's all in `static/js/theme.js` (toolbar built on demand) and the `.tinker` blo
 
 `buttondown/web.css` is the matching stylesheet for Buttondown newsletter archives. Copy it into **Settings → Archives → Custom CSS** (paid feature), or set the newsletter's `web_css` field via the Buttondown API. It overrides Buttondown's design tokens (`--color-action`, `--font-prose`, etc.) so it adapts to Buttondown's dark mode.
 
+It matches the blog's defaults (fraunces fonts, masthead layout, martini colors) and shows one subscribe form per post: when an email embeds its own form, the archive's generic "Don't miss what's next" form is hidden.
+
 ## Updating the live site
 
 1. Edit files in this repo, commit, push to `main`.
