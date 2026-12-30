@@ -39,6 +39,8 @@ Post pages show public tags as `Travels / Japan`, linking each level that has a 
 
 Internal tags never show on pages, in CSS classes, or in `feed.json`'s `tags`. Hugo still builds a page and feeds for each one, so that page reads "Not found", is marked `noindex`, and its feeds list no posts.
 
+Leave a nested tag's path in Micro.blog's category settings at its default (`Travels/Japan` gets `/categories/travelsjapan`). Hugo publishes the tag's real page at `/categories/travels/japan/` anyway, and Micro.blog adds an empty page at its own path. Setting the path to `/categories/travels/japan` makes Micro.blog's empty page replace Hugo's, so the tag's page and feed list no posts.
+
 Hugo merges tags that differ only in case, so `Things` and `things` share one page. That page lists only the posts tagged `Things`. A tag's page and the tree use the spelling of the newest post with that tag, so spell each public tag one way.
 
 ## Fonts
